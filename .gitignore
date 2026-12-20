@@ -1,0 +1,17 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# going to ignore data, results, and logs
+data/*
+!data/.gitkeep
+
+results/*
+logs/*

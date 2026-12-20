@@ -1,0 +1,28 @@
+[project]
+name = "icloc-scrnaseq"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Delta Ghoshal", email = "delta.ghoshal@gmail.com" }
+]
+requires-python = ">=3.9"
+dependencies = [
+    "leidenalg>=0.12.0",
+    "scanpy>=1.10.3",
+]
+
+[project.scripts]
+icloc-scrnaseq = "icloc_scrnaseq:main"
+
+[build-system]
+requires = ["uv_build>=0.12.13,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.3.0",
+    "pyright>=1.1.414",
+    "pytest>=8.4.2",
+    "ruff>=0.17.8",
+]
