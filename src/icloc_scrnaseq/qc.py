@@ -13,9 +13,23 @@ def mad_thresholds(values: pd.Series, nmads: float) -> tuple[float, float]:
 
     Thresholds `nmads` median absolute deviations (MADs) below and above the median
     of `values`.
+
+    Parameters
+    ----------
+    values : pd.Series
+        The values to calculate thresholds for.
+    nmads : float
+        The number of MADs to use for thresholding. Must be > 0.
+    NaN policy: omit
     """
-    mad = float(median_abs_deviation(values))
-    median_val = np.median(values)
+    if nmads <= 0:
+        raise ValueError(f"nmads must be >0, got {nmads}")
+
+    if len(values) == 0:
+        raise ValueError("values must not be empty")
+
+    mad = float(median_abs_deviation(values, nan_policy="omit"))
+    median_val = np.nanmedian(values)
     num_threshes = nmads * mad
 
     return median_val - num_threshes, median_val + num_threshes
@@ -31,6 +45,8 @@ def is_outlier(
     side:
     - "both" flags cells below and above the thresholds
     - "upper" flags only cells above the upper threshold.
+
+    Note: nan values are always flagged as True (outlier)
     """
     lower_thresh, upper_thresh = mad_thresholds(values, nmads)
     if side == "upper":
