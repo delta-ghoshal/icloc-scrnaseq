@@ -42,18 +42,26 @@ lint.select = [
   "ANN",
   "ARG",
   "B",
+  "BLE",
   "C4",
   "C90",
   "D",
   "E",
   "ERA",
   "F",
+  "FURB",
+  "G",
   "I",
+  "ICN",
+  "LOG",
   "NPY",
+  "PERF",
+  "PGH",
   "PIE",
   "PT",
   "PTH",
   "RET",
+  "RSE",
   "RUF",
   "SIM",
   "T20",
@@ -64,6 +72,17 @@ lint.per-file-ignores."tests/**" = [ "ARG", "D" ]
 lint.mccabe.max-complexity = 10
 lint.pydocstyle.convention = "numpy"
 
+[tool.repo-review]
+ignore = [
+  "MY100",
+  "PC140", # using pyright
+  "PC170", # irrelevant as we don't have .rst files as of 20 Dec 2026
+  "PC901",
+  "PC902",
+  "PC903", # using pre-commit through CI
+  "PY007", # makefile deferred
+]
+
 [tool.pyright]
 pythonVersion = "3.12"
 venv = ".venv"
@@ -73,4 +92,9 @@ include = [ "src", "tests" ]
 verboseOutput = true
 
 [tool.pytest]
-ini_options.filterwarnings = [ "error" ]
+addopts = [ "-ra" ]
+filterwarnings = [ "error" ]
+log_level = "INFO"
+minversion = "9"
+strict = true  # covers strict config, markers and xfail (PP305–307)
+testpaths = [ "tests" ]
