@@ -1,11 +1,12 @@
 [project]
 name = "icloc-scrnaseq"
 version = "0.1.0"
-description = "Add your description here"
+description = "re-analysis (as training tool) of 2025 immunocompetent lung-on-chip (IC-LOC) scRNAseq data."
 readme = "README.md"
 authors = [
     { name = "Delta Ghoshal", email = "delta.ghoshal@gmail.com" }
 ]
+license="MIT"
 requires-python = ">=3.9"
 dependencies = [
     "leidenalg>=0.12.0",
