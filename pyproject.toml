@@ -58,3 +58,11 @@ lint.select = [
 lint.per-file-ignores."tests/**" = [ "ARG", "D" ]
 lint.mccabe.max-complexity = 10
 lint.pydocstyle.convention = "numpy"
+
+[tool.pyright]
+pythonVersion = "3.12"
+venv = ".venv"
+venvPath = "."
+typeCheckingMode = "strict"  # Options: "off", "basic", "standard", "strict"
+include = [ "src", "tests" ]
+verboseOutput = true
