@@ -22,6 +22,7 @@ dependencies = [
   "numpy>=2.5.5",
   "pandas>=3.1.2",
   "scanpy>=1.10.3",
+  "typing>=3.10",
 ]
 scripts.icloc-scrnaseq = "icloc_scrnaseq:main"
 
