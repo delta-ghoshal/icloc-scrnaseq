@@ -29,7 +29,10 @@ def mad_thresholds(values: pd.Series, nmads: float) -> tuple[float, float]:
         raise ValueError("values must have at least one non-NaN value")
 
     mad = float(median_abs_deviation(values, nan_policy="omit"))
-    median_val = np.nanmedian(values)
+    if mad == 0:
+        raise ValueError("MAD is zero, cannot compute thresholds")
+
+    median_val = float(np.nanmedian(values))
     num_threshes = nmads * mad
 
     return median_val - num_threshes, median_val + num_threshes
