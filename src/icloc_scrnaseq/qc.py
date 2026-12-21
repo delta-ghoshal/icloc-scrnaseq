@@ -67,10 +67,10 @@ def is_outlier(
 
     Note: nan values are always flagged as True (outlier)
     """
-    lower_thresh, upper_thresh = mad_thresholds(values, nmads)
-
     if side not in _SIDES:
         raise ValueError(f"side must be one of {_SIDES}, got {side}")
+
+    lower_thresh, upper_thresh = mad_thresholds(values, nmads)
 
     if side == "upper":
         return (values > upper_thresh) | values.isna()
