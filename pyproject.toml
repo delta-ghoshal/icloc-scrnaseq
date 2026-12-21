@@ -74,14 +74,17 @@ lint.pydocstyle.convention = "numpy"
 
 [tool.repo-review]
 ignore = [
-  "MY100",
+  "MY100", # using pyright
   "PC140", # using pyright
   "PC170", # irrelevant as we don't have .rst files as of 20 Dec 2026
-  "PC901",
-  "PC902",
+  "PC901", # using pre-commit through CI
+  "PC902", # using pre-commit through CI
   "PC903", # using pre-commit through CI
   "PY007", # makefile deferred
 ]
+
+[tool.codespell]
+ignore-words-list = "hpi"
 
 [tool.pyright]
 pythonVersion = "3.12"
