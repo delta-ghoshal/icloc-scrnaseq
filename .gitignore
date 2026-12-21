@@ -6,12 +6,16 @@ dist/
 wheels/
 *.egg-info
 
+# .DS_Store
+.DS_Store
+
 # Virtual environments
 .venv
 
 # going to ignore data, results, and logs
 data/*
 !data/.gitkeep
+*.h5ad
 
 results/*
 logs/*
