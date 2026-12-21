@@ -29,7 +29,7 @@ dev = [
 ]
 
 [tool.ruff.lint]
-select = ["E", "W", "F", "I", "B", "UP", "C4", "SIM", "RET", "PIE", "C90", "ARG", "PTH", "T20", "PT", "NPY", "D", "RUF"]
+select = ["E", "W", "F", "I", "B", "UP", "C4", "SIM", "RET", "PIE", "C90", "ARG", "PTH", "T20", "PT", "NPY", "D", "RUF", "ANN"]
 
 [tool.ruff.lint.mccabe]
 max-complexity=10
