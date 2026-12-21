@@ -1,3 +1,4 @@
+import numpy as np
 import pandas as pd
 import pytest
 
@@ -15,9 +16,19 @@ def test_mad_thresholds() -> None:
     [
         ([1, 2, 3, 4, 5], -1, ">0"),
         ([1, 2, 3, 4, 5], 0, ">0"),
-        ([], 1, "empty"),
+        ([], 1, "non-NaN"),
+        ([np.nan, np.nan], 1, "non-NaN"),
+        ([1, 2, 3], np.nan, "must be finite"),
+        ([1, 2, 3], np.inf, "must be finite"),
     ],
-    ids=["negative nmad", "zero nmad", "empty series"],
+    ids=[
+        "negative nmad",
+        "zero nmad",
+        "empty series",
+        "all nan series",
+        "nan nmad",
+        "inf nmad",
+    ],
 )
 def test_mad_threshold_rejects_bad_inputs(
     values: list[float], nmads: float, match: str

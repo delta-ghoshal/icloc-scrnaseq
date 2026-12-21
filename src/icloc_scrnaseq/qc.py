@@ -12,7 +12,8 @@ def mad_thresholds(values: pd.Series, nmads: float) -> tuple[float, float]:
     Return lower/upper thresholds for a value series based on MADs.
 
     Thresholds `nmads` median absolute deviations (MADs) below and above the median
-    of `values`.
+    of `values`. NaN policy: omit
+
 
     Parameters
     ----------
@@ -20,13 +21,12 @@ def mad_thresholds(values: pd.Series, nmads: float) -> tuple[float, float]:
         The values to calculate thresholds for.
     nmads : float
         The number of MADs to use for thresholding. Must be > 0.
-    NaN policy: omit
     """
-    if nmads <= 0:
-        raise ValueError(f"nmads must be >0, got {nmads}")
+    if nmads <= 0 or not np.isfinite(nmads):
+        raise ValueError(f"nmads must be finite and >0, got {nmads}")
 
-    if len(values) == 0:
-        raise ValueError("values must not be empty")
+    if values.dropna().empty:
+        raise ValueError("values must have at least one non-NaN value")
 
     mad = float(median_abs_deviation(values, nan_policy="omit"))
     median_val = np.nanmedian(values)

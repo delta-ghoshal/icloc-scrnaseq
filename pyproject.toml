@@ -71,3 +71,6 @@ venvPath = "."
 typeCheckingMode = "strict"  # Options: "off", "basic", "standard", "strict"
 include = [ "src", "tests" ]
 verboseOutput = true
+
+[tool.pytest]
+ini_options.filterwarnings = [ "error" ]
