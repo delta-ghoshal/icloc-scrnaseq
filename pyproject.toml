@@ -1,41 +1,60 @@
+[build-system]
+build-backend = "uv_build"
+requires = [ "uv-build>=0.12.13,<0.13" ]
+
 [project]
 name = "icloc-scrnaseq"
 version = "0.1.0"
 description = "re-analysis (as training tool) of 2025 immunocompetent lung-on-chip (IC-LOC) scRNAseq data."
 readme = "README.md"
-authors = [
-    { name = "Delta Ghoshal", email = "delta.ghoshal@gmail.com" }
-]
-license="MIT"
+license = "MIT"
+authors = [ { name = "Delta Ghoshal", email = "delta.ghoshal@gmail.com" } ]
 requires-python = ">=3.12"
-dependencies = [
-    "leidenalg>=0.12.0",
-    "scanpy>=1.10.3",
+classifiers = [
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
 ]
-
-[project.scripts]
-icloc-scrnaseq = "icloc_scrnaseq:main"
-
-[build-system]
-requires = ["uv_build>=0.12.13,<0.13.0"]
-build-backend = "uv_build"
+dependencies = [
+  "leidenalg>=0.12",
+  "scanpy>=1.10.3",
+]
+scripts.icloc-scrnaseq = "icloc_scrnaseq:main"
 
 [dependency-groups]
 dev = [
-    "pre-commit>=4.3.0",
-    "pyright>=1.1.414",
-    "pytest>=8.4.2",
-    "ruff>=0.17.8",
+  "pre-commit>=4.3",
+  "pyright>=1.1.414",
+  "pytest>=8.4.2",
+  "ruff>=0.17.8",
 ]
 
-[tool.ruff.lint]
-select = ["E", "W", "F", "I", "B", "UP", "C4", "SIM", "RET", "PIE", "C90", "ARG", "PTH", "T20", "PT", "NPY", "D", "RUF", "ANN", "ERA"]
-
-[tool.ruff.lint.mccabe]
-max-complexity=10
-
-[tool.ruff.lint.pydocstyle]
-convention="numpy"
-
-[tool.ruff.lint.per-file-ignores]
-"tests/**" = ["D", "ARG"]
+[tool.ruff]
+show-fixes = true
+lint.select = [
+  "ANN",
+  "ARG",
+  "B",
+  "C4",
+  "C90",
+  "D",
+  "E",
+  "ERA",
+  "F",
+  "I",
+  "NPY",
+  "PIE",
+  "PT",
+  "PTH",
+  "RET",
+  "RUF",
+  "SIM",
+  "T20",
+  "UP",
+  "W",
+]
+lint.per-file-ignores."tests/**" = [ "ARG", "D" ]
+lint.mccabe.max-complexity = 10
+lint.pydocstyle.convention = "numpy"
