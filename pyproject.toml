@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "re-analysis (as training tool) of 2025 immunocompetent lung-on-chip (IC-LOC) scRNAseq data."
 readme = "README.md"
 license = "MIT"
-authors = [ { name = "Delta Ghoshal", email = "delta.ghoshal@gmail.com" } ]
+authors = [ { name = "Delta Ghoshal", email = "11315740+delta-ghoshal@users.noreply.github.com" } ]
 requires-python = ">=3.12"
 classifiers = [
   "Programming Language :: Python :: 3 :: Only",
