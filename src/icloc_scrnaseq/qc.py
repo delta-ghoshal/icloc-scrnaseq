@@ -59,20 +59,34 @@ def is_outlier(
     nmads: float,
     side: Side = "both",
 ) -> pd.Series:
-    """Flag the cells beyond the MAD thresholds of `metric`.
+    """Flag the cells beyond the MAD thresholds.
 
-    side:
-    - "both" flags cells below and above the thresholds
-    - "upper" flags only cells above the upper threshold.
+    Parameters
+    ----------
+    values : pd.Series
+        The values to check for outliers.
+    nmads : float
+        The number of MADs to use for thresholding.
+    side : Side, default "both"
+        Which side of the thresholds to flag.
 
-    Note: nan values are always flagged as True (outlier)
+    Returns
+    -------
+    pd.Series
+        A boolean series indicating which cells are outliers.
+
+    Notes
+    -----
+    Comparisons are strict (must be greater than or less than the thresholds).
+    NaN values are always flagged as True (outlier).
     """
     if side not in _SIDES:
-        raise ValueError(f"side must be one of {_SIDES}, got {side}")
+        raise ValueError(f"side must be one of {_SIDES}, got {side!r}")
 
     lower_thresh, upper_thresh = mad_thresholds(values, nmads)
 
+    nan_mask = values.isna()
     if side == "upper":
-        return (values > upper_thresh) | values.isna()
+        return (values > upper_thresh) | nan_mask
 
-    return (values < lower_thresh) | (values > upper_thresh) | values.isna()
+    return (values < lower_thresh) | (values > upper_thresh) | nan_mask
