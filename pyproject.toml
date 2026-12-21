@@ -19,16 +19,20 @@ classifiers = [
 ]
 dependencies = [
   "leidenalg>=0.12",
+  "numpy>=2.5.5",
+  "pandas>=3.1.2",
   "scanpy>=1.10.3",
 ]
 scripts.icloc-scrnaseq = "icloc_scrnaseq:main"
 
 [dependency-groups]
 dev = [
+  "pandas-stubs>=3.1.2.261202",
   "pre-commit>=4.3",
   "pyright>=1.1.414",
   "pytest>=8.4.2",
   "ruff>=0.17.8",
+  "scipy-stubs>=1.18.1.1",
 ]
 
 [tool.ruff]
