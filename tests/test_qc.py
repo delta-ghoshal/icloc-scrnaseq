@@ -109,10 +109,10 @@ def test_is_outlier_flags_correctly(
 @pytest.mark.parametrize(
     "side", ["lower", "Both", ""], ids=["lower", "wrong-case", "empty"]
 )
-def test_is_outlier_rejects_bad_side(side: Side) -> None:
+def test_is_outlier_rejects_bad_side(side: str) -> None:
     """Confirm that is_outlier rejects invalid side values that aren't in the Literal"""
     with pytest.raises(ValueError, match="side"):
-        is_outlier(pd.Series([1.0, 2.0, 3.0, 4.0, 5.0]), 1, side)
+        is_outlier(pd.Series([1.0, 2.0, 3.0, 4.0, 5.0]), 1, side)  # pyright: ignore[reportArgumentType]
 
 
 @pytest.mark.parametrize("side", ["both", "upper"])
