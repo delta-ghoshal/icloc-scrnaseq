@@ -15,8 +15,8 @@ def mad_thresholds(values: pd.Series, nmads: float) -> tuple[float, float]:
     of `values`.
     """
     mad = float(median_abs_deviation(values))
-    median_val: float = np.median(values)
-    num_threshes: float = nmads * mad
+    median_val = np.median(values)
+    num_threshes = nmads * mad
 
     return median_val - num_threshes, median_val + num_threshes
 
