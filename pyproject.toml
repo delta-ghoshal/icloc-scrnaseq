@@ -1,28 +1,103 @@
+[build-system]
+build-backend = "uv_build"
+requires = [ "uv-build>=0.12.13,<0.13" ]
+
 [project]
 name = "icloc-scrnaseq"
 version = "0.1.0"
-description = "Add your description here"
+description = "re-analysis (as training tool) of 2025 immunocompetent lung-on-chip (IC-LOC) scRNAseq data."
 readme = "README.md"
-authors = [
-    { name = "Delta Ghoshal", email = "delta.ghoshal@gmail.com" }
+license = "MIT"
+authors = [ { name = "Delta Ghoshal", email = "11315740+delta-ghoshal@users.noreply.github.com" } ]
+requires-python = ">=3.12"
+classifiers = [
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
 ]
-requires-python = ">=3.9"
 dependencies = [
-    "leidenalg>=0.12.0",
-    "scanpy>=1.10.3",
+  "leidenalg>=0.12",
+  "numpy>=2.5.5",
+  "pandas>=3.1.2",
+  "scanpy>=1.10.3",
+  "typing>=3.10",
 ]
-
-[project.scripts]
-icloc-scrnaseq = "icloc_scrnaseq:main"
-
-[build-system]
-requires = ["uv_build>=0.12.13,<0.13.0"]
-build-backend = "uv_build"
+scripts.icloc-scrnaseq = "icloc_scrnaseq:main"
 
 [dependency-groups]
 dev = [
-    "pre-commit>=4.3.0",
-    "pyright>=1.1.414",
-    "pytest>=8.4.2",
-    "ruff>=0.17.8",
+  "pandas-stubs>=3.1.2.261202",
+  "pre-commit>=4.3",
+  "pyright>=1.1.414",
+  "pytest>=8.4.2",
+  "ruff>=0.17.8",
+  "scipy-stubs>=1.18.1.1",
 ]
+
+[tool.ruff]
+show-fixes = true
+lint.select = [
+  "ANN",
+  "ARG",
+  "B",
+  "BLE",
+  "C4",
+  "C90",
+  "D",
+  "E",
+  "ERA",
+  "F",
+  "FURB",
+  "G",
+  "I",
+  "ICN",
+  "LOG",
+  "NPY",
+  "PERF",
+  "PGH",
+  "PIE",
+  "PT",
+  "PTH",
+  "RET",
+  "RSE",
+  "RUF",
+  "SIM",
+  "T20",
+  "UP",
+  "W",
+]
+lint.per-file-ignores."tests/**" = [ "ARG", "D" ]
+lint.mccabe.max-complexity = 10
+lint.pydocstyle.convention = "numpy"
+
+[tool.repo-review]
+ignore = [
+  "MY100", # using pyright
+  "PC140", # using pyright
+  "PC170", # irrelevant as we don't have .rst files as of 20 Dec 2026
+  "PC901", # using pre-commit through CI
+  "PC902", # using pre-commit through CI
+  "PC903", # using pre-commit through CI
+  "PY007", # makefile deferred
+]
+
+[tool.codespell]
+ignore-words-list = "hpi"
+
+[tool.pyright]
+pythonVersion = "3.12"
+venv = ".venv"
+venvPath = "."
+typeCheckingMode = "strict"  # Options: "off", "basic", "standard", "strict"
+include = [ "src", "tests" ]
+verboseOutput = true
+
+[tool.pytest]
+addopts = [ "-ra" ]
+filterwarnings = [ "error" ]
+log_level = "INFO"
+minversion = "9"
+strict = true  # covers strict config, markers and xfail (PP305–307)
+testpaths = [ "tests" ]
